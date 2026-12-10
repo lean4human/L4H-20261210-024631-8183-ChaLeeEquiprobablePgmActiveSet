@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural k includes k = 0 for dimension one, and the positive count includes N = 1. Semidefiniteness includes pure states and singular mixed states.",
+      "clause": "ensemble",
+      "conclusion": "An arbitrary equal-prior ensemble of this type must admit a single optimal measurement whose active labels satisfy the comparison.",
+      "definitions": "The dimension is k + 1, the label type is Fin N, and the state entries are complex matrices. The math labels 1 through N correspond to Lean indices 0 through N minus 1.",
+      "dependencies": "The state conditions use Mathlib matrix positivity and trace. Equal priors enter the score definitions through the scalar reciprocal of N.",
+      "hypotheses": "The explicit hypothesis 0 < N supplies the positive label count. Each state is positive semidefinite and has trace one, as required by the unit-trace density matrices following Eq. (8).",
+      "nonvacuity": "Every positive finite dimension admits the normalized identity state, so the admissible families exist even when the number of labels exceeds the dimension.",
+      "quantifiers": "Section 4.1.3 says the conjecture holds universally for equiprobable states. The universal binders range over k, N and each indexed family of matrices.",
+      "scope_and_credit": "Cha and Lee introduce the general density-matrix ensemble on page 8 and conjecture the equiprobable comparison on page 13. The finite-dimensional reading follows the unrestricted wording of that comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are permitted individually. In positive dimension the identity sum precludes all effects being zero.",
+      "clause": "povm",
+      "conclusion": "The witness must be a feasible measurement for the minimum-error optimization in Eq. (1).",
+      "definitions": "EquiprobablePgmActiveSet.isPOVM is the conjunction of pointwise positive semidefiniteness and completeness. The matrix numeral one is the identity.",
+      "dependencies": "Mathlib supplies the matrix positivity predicate, matrix identity and finite sums. The local predicate adds the two constraints of Eq. (1).",
+      "hypotheses": "Effects have the same dimension and index type as the input family, and positive semidefiniteness permits zero effects.",
+      "nonvacuity": "With N positive one may assign the identity to one label and zero to every other label, yielding a feasible measurement.",
+      "quantifiers": "Every effect indexed by Fin N is tested for positivity, and the one matrix sum ranges over the whole label type.",
+      "scope_and_credit": "The feasibility conditions are those of Cha and Lee in Eq. (1), pages 2 and 3, which the mixed-state setup of Section 4 reuses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Several distinct optimal measurements can tie. The existential binder allows a witness among the optimizers, including tied ones.",
+      "clause": "optimality",
+      "conclusion": "The inequality success ρ F ≤ success ρ E expresses attainment of the maximum, equivalently minimum average error.",
+      "definitions": "The success function in Target lines 12 through 14 sums the real trace of the weighted state times its effect. It uses reciprocal N for each label.",
+      "dependencies": "The objective uses the real part of the complex trace. The trace of a product of two Hermitian matrices is real by conjugation and cyclicity.",
+      "hypotheses": "Both the witness and each competitor must satisfy isPOVM. The universal comparison is conditional on the feasibility of F.",
+      "nonvacuity": "The finite-dimensional POVM set is nonempty, closed and bounded since each effect lies between zero and identity. The continuous score attains a maximum there.",
+      "quantifiers": "For each ensemble the target chooses E and compares its score against every feasible F on that same ensemble.",
+      "scope_and_credit": "Equation (1) gives Cha and Lee’s maximum success probability. Page 13 associates the comparison with an optimal POVM, which is encoded by choosing a witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An optimal POVM can use every label, yielding the full set, or just one label, yielding a zero active cardinality factor after subtracting one.",
+      "clause": "active-labels",
+      "conclusion": "The filtered labels supply both the active cardinality and exactly the summation domain of the restricted score.",
+      "definitions": "The active set is Finset.univ filtered by E i ≠ 0, and its cardinality is cast to real numbers before taking the comparison factor.",
+      "dependencies": "Matrix zero and the finite filter implement the membership test directly. The same active filter occurs in the fixed TrureTuring claim.",
+      "hypotheses": "All effects are already semidefinite by feasibility. Positive rank suffices for membership, including a rank-one effect in dimension two.",
+      "nonvacuity": "The sum of a feasible measurement is the nonzero identity, so its active set contains at least one label.",
+      "quantifiers": "The filter is applied to the same existentially chosen optimal E that satisfies the feasibility and success comparisons.",
+      "scope_and_credit": "The positive-definite wording on page 8 is resolved by the active rank-one effects on page 10 and the nonvanishing wording in the conclusion on page 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The score on an empty set is zero as an empty sum. The two subsets used in the target are nonempty since E is feasible and N is positive.",
+      "clause": "pgm-score",
+      "conclusion": "The two instantiations of pgmScore are the restricted PGM score from page 9 and the full-ensemble PGM score from Sections 2 and 4.1.",
+      "definitions": "The local name S is the sum of the weighted states and R is its inverse square root. Each trace then has ordered factors weighted state, R, weighted state, R.",
+      "dependencies": "The same Mathlib matrix operations and real trace appear in the fixed upstream score. The two local names in Target expand to the same weighted sum and power.",
+      "hypotheses": "The weight is 1/N both inside S and in each summand. Section 4.1 defines the restricted score from the original unnormalized weighted states.",
+      "nonvacuity": "Taking B equal to all labels gives a density-matrix average of trace one. Any nonempty B gives a positive-trace semidefinite sum.",
+      "quantifiers": "The definition works on any finite subset B of the labels, and both indexed sums range over that chosen subset.",
+      "scope_and_credit": "Cha and Lee’s page 9 defines the original-prior score. The normalized-ensemble score in Eq. (12) is related to it by multiplication by the active prior mass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular state sum is permitted. The zero eigenspace contributes zero, and a positive definite sum gives the ordinary inverse square root.",
+      "clause": "inverse-square-root",
+      "conclusion": "The spectral rule produces the Moore–Penrose inverse square root used in Eq. (2) and in the restricted measurement on page 9.",
+      "definitions": "The Lean expression S ^ (-(1 / 2) : ℝ) uses Mathlib’s real matrix power. On the nonnegative spectrum its scalar rule agrees with the inverse square root with value zero at zero.",
+      "dependencies": "Mathlib’s matrix real power is used with its positive semidefinite input. The fixed refutation has positive definite states and uses the same power for both nonempty subsets.",
+      "hypotheses": "Under the state hypotheses and positive N, every summand contributing to S is a nonnegative scalar multiple of a positive semidefinite matrix.",
+      "nonvacuity": "Rank-one states with identical support in dimension two yield a singular positive-trace sum, so the kernel convention handles a genuine allowed case.",
+      "quantifiers": "The spectral rule applies on each eigenspace of every positive semidefinite sum formed in the two score computations.",
+      "scope_and_credit": "The Moore–Penrose convention belongs to Cha and Lee’s Eq. (2), page 3. The site target preserves it when allowing all density matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A full active set gives equality. For N = 1 the sole effect is the identity and each cardinality factor is zero.",
+      "clause": "comparison",
+      "conclusion": "The weak inequality is active expression ≤ full expression, exactly the direction of Eq. (18) and the upper-bound comparison in Section 4.1.3.",
+      "definitions": "The left factor uses the active subset cardinality and the right factor uses the ensemble size. Both score offsets use the original ensemble reciprocal.",
+      "dependencies": "The conclusion depends on the same finite filter, real cardinality casts and original-prior PGM score definitions as the upstream claim.",
+      "hypotheses": "The comparison uses the same E as the optimizing witness and the same family of weighted states in the restricted and full scores.",
+      "nonvacuity": "The antecedent includes the three positive-definite qubit states of the fixed refutation. Their optimal effects use two labels and the comparison fails.",
+      "quantifiers": "Each ensemble has to admit one witness satisfying feasibility, optimality and this inequality jointly.",
+      "scope_and_credit": "The general claim is Cha and Lee’s conjecture on page 13. Their Appendix B supplies a mirror-symmetric special case, and TrureTuring supplies the general refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b273e7ee3eda3cace4a30434f18abe8161b8e5614770c4ceda63320dacaa621",
+  "repository": "lean4human/L4H-20261210-024631-8183-ChaLeeEquiprobablePgmActiveSet",
+  "reviewer_operation": "site-review-XeLiyJLkQq48sAKRyNpEoQpu1ngi6Ijg0dZpJqCp-_c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchors cover the universal ensemble, pointwise density conditions, feasible and optimal witness, nonzero active labels, both PGM scores at the original priors with the Moore–Penrose convention, and the weak inequality in Eq. (18). The definition and examples on pages 8 through 10 and the wording on page 20 fix the activity interpretation. The fixed upstream disproof applies to the positive-definite restriction of the same target.",
+  "source_digest": "798d0a559941a9b213d82a107d947084cedecc4d216121b002dcc2d073b964e3",
+  "target_id": "proposition"
+}

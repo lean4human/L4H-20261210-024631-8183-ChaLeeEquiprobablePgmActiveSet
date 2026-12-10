@@ -24,6 +24,30 @@
           "value": "该不等式比较最优判别成功概率的两个上界。它问在先验相等时，利用最优测量的非零效应所得的上界，是否保证至少与从完整系综算出的上界一样紧。"
         }
       },
+      "review": {
+        "boundary_cases": "For N = 1 both cardinality factors vanish, and a full active set yields equality for any N. Feasible effects summing to identity guarantee at least one active label. Singular weighted sums use zero on the kernel.",
+        "correspondence": {
+          "conclusion": "Some optimal POVM has a nonzero-effect active set for which the left side of Eq. (18) is at most the corresponding expression for the full ensemble.",
+          "correspondence": "The right side uses Finset.univ and the left uses the same subset in the cardinality and score. The choice of optimal witness and the competitor quantifier are explicit. Real trace and matrix real power retain the numerical and spectral meanings of the paper.",
+          "definitions": "Sections 1 and 2 give feasibility, optimality and the Moore–Penrose convention. Section 4 gives the density-matrix ensemble and active labels, and Section 4.1 defines the restricted score with the original weights.",
+          "hypotheses": "The finite complex dimension and ensemble count are positive. States are positive semidefinite of trace one, all priors are reciprocal N, and the measurement is feasible and success-maximizing for that ensemble.",
+          "reviewer": "site-review-XeLiyJLkQq48sAKRyNpEoQpu1ngi6Ijg0dZpJqCp-_c",
+          "scope": "Section 4.1.3 says universally for equiprobable states following the general density-matrix setting of Section 4. The introductory qubit notation and the numerical qubit experiments explain the examples. The text is read as a positive finite-dimensional statement with some optimal witness. Pages 10 and 20 support the nonzero reading of the active labels.",
+          "source_statement": "Cha and Lee, arXiv:2507.05778v2, Section 4.1.3, page 13, Eq. (18) and the following sentence, “Consequently, we conjecture that it holds universally for equiprobable states.”"
+        },
+        "dependencies": "The target imports Mathlib for finite complex matrices, finite sums, positivity, trace, and real matrix power. The proof submission separately invokes the pinned TrureTuring refutation, using positive definiteness to satisfy semidefiniteness.",
+        "domains": "The positive integer dimension d is encoded by k + 1 and the positive count by 0 < N. Fin N is the same label set up to the shift by one. The trace and identity are complex matrix operations, while the objective, scores and comparison are real.",
+        "evidence": {
+          "audit_sha256": "ea870aa1b2944343e0b96313bb19c1608ba2df5b8ac9becaf4e577599f0c47a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b273e7ee3eda3cace4a30434f18abe8161b8e5614770c4ceda63320dacaa621"
+        },
+        "nonvacuity": "The identity normalized by dimension gives an admissible density matrix. A feasible POVM exists by placing identity at one label. The POVM set is compact and its continuous score attains a maximum.",
+        "preparer": "site-publication-04b424269efb9925011ae0839ca474ae6a90f631",
+        "reviewer": "site-review-XeLiyJLkQq48sAKRyNpEoQpu1ngi6Ijg0dZpJqCp-_c",
+        "source_sha256": "798d0a559941a9b213d82a107d947084cedecc4d216121b002dcc2d073b964e3",
+        "target_digest": "fc436f56f7b4fc6402c596474e346094ddf4481c85aeada738fb46a76a35dc87"
+      },
       "source": {
         "authors": [
           "Hyunho Cha",
@@ -35,7 +59,7 @@
         "revision": "04b424269efb9925011ae0839ca474ae6a90f631",
         "sha256": "798d0a559941a9b213d82a107d947084cedecc4d216121b002dcc2d073b964e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc436f56f7b4fc6402c596474e346094ddf4481c85aeada738fb46a76a35dc87"
     }
   }
