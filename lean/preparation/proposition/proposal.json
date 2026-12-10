@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $d,N\\ge 1$ and every ensemble of $N$ density matrices on $\\mathbb C^d$ with equal priors",
+      "id": "ensemble",
+      "lean_fragment": "  ∀ (k N : ℕ) (ρ : Fin N → Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ), 0 < N →\n    (∀ i, (ρ i).PosSemidef) → (∀ i, trace (ρ i) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM $E=(E_i)_{i\\in[N]}$ has positive semidefinite effects with $\\sum_i E_i=I$.",
+      "id": "povm",
+      "lean_fragment": "def EquiprobablePgmActiveSet.isPOVM {k N : ℕ}\n    (E : Fin N → Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ) : Prop :=\n  (∀ i, (E i).PosSemidef) ∧ ∑ i, E i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is optimal if it maximizes $\\sum_i\\operatorname{Re}\\operatorname{tr}(\\widetilde\\sigma_iE_i)$ over all such POVMs.",
+      "id": "optimality",
+      "lean_fragment": "      ∃ E : Fin N → Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ,\n        EquiprobablePgmActiveSet.isPOVM E ∧\n        (∀ F, EquiprobablePgmActiveSet.isPOVM F →\n          EquiprobablePgmActiveSet.success ρ F ≤ EquiprobablePgmActiveSet.success ρ E) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose nonzero effects have label set $A(E)=\\{i\\in[N]\\mid E_i\\ne 0\\}$",
+      "id": "active-labels",
+      "lean_fragment": "        (((Finset.univ.filter fun i => E i ≠ 0).card : ℝ) - 1) *\n            (EquiprobablePgmActiveSet.pgmScore ρ (Finset.univ.filter fun i => E i ≠ 0) -",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a label set $B\\subseteq[N]$, define the pretty good measurement (PGM) score at the original priors by\n\n$$\nS_B=\\sum_{j\\in B}\\widetilde\\sigma_j,\\qquad\nP_B=\\sum_{i\\in B}\\operatorname{Re}\\operatorname{tr}\n\\bigl(\\widetilde\\sigma_i S_B^{-1/2}\\widetilde\\sigma_i S_B^{-1/2}\\bigr).\n$$",
+      "id": "pgm-score",
+      "lean_fragment": "noncomputable def EquiprobablePgmActiveSet.pgmScore {d N : ℕ}\n    (ρ : Fin N → Matrix (Fin d) (Fin d) ℂ) (A : Finset (Fin N)) : ℝ :=\n  let S := ∑ j ∈ A, (1 / (N : ℂ)) • ρ j\n  let R := S ^ (-(1 / 2) : ℝ)\n  ∑ i ∈ A, (trace ((1 / (N : ℂ)) • ρ i * (R * ((1 / (N : ℂ)) • ρ i) * R))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator $S_B^{-1/2}$ acts by $\\lambda^{-1/2}$ on the eigenspace of each $\\lambda>0$ and by zero on the kernel.",
+      "id": "inverse-square-root",
+      "lean_fragment": "/-- The PGM score on A with the original priors. The real matrix power acts as zero\non the kernel of the positive semidefinite sum. -/\nnoncomputable def EquiprobablePgmActiveSet.pgmScore {d N : ℕ}\n    (ρ : Fin N → Matrix (Fin d) (Fin d) ℂ) (A : Finset (Fin N)) : ℝ :=\n  let S := ∑ j ∈ A, (1 / (N : ℂ)) • ρ j\n  let R := S ^ (-(1 / 2) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(|A(E)|-1)\\left(P_{A(E)}-\\frac1N\\right)\n\\le (N-1)\\left(P_{[N]}-\\frac1N\\right).\n$$",
+      "id": "comparison",
+      "lean_fragment": "        (((Finset.univ.filter fun i => E i ≠ 0).card : ℝ) - 1) *\n            (EquiprobablePgmActiveSet.pgmScore ρ (Finset.univ.filter fun i => E i ≠ 0) -\n              1 / N) ≤\n          ((N : ℝ) - 1) * (EquiprobablePgmActiveSet.pgmScore ρ Finset.univ - 1 / N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04b424269efb9925011ae0839ca474ae6a90f631",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Eq. (18) for finite-dimensional density-matrix ensembles. It chooses an optimal POVM, uses its nonzero effects as active labels and evaluates the restricted PGM score with the original priors and the Moore–Penrose convention.",
+      "credit": "Hyunho Cha and Jungwoo Lee posed the conjecture in arXiv:2507.05778v2, Section 4.1.3, page 13. Their Appendix B proves a mirror-symmetric special case. The pinned TrureTuring declaration refutes the positive-definite restriction with three equiprobable qubit states, which also refutes the registered universal target.",
+      "motivation": "In minimum-error discrimination, knowing which effects vanish can reduce the ensemble used to compute an upper bound. The authors ask whether equal priors guarantee that the resulting PGM bound is at least as tight as the full-ensemble PGM bound.",
+      "statement": "For every pair of integers $d,N\\ge 1$ and every ensemble of $N$ density matrices on $\\mathbb C^d$ with equal priors, there exists a minimum-error optimal POVM $E$ whose nonzero effects have label set $A(E)=\\{i\\in[N]\\mid E_i\\ne 0\\}$ satisfying\n\n$$\n(|A(E)|-1)\\left(P_{A(E)}-\\frac1N\\right)\n\\le (N-1)\\left(P_{[N]}-\\frac1N\\right).\n$$",
+      "title": "Cha–Lee conjecture on the pretty good measurement bound for equiprobable states"
+    },
+    "zh": {
+      "contribution": "该目标形式化有限维密度矩阵系综的式 (18)，选取一个最优 POVM 并取其非零效应的指标。限制 PGM 得分沿用原先验，逆平方根采用 Moore–Penrose 约定。",
+      "credit": "Hyunho Cha 与 Jungwoo Lee 在 arXiv:2507.05778v2 第 4.1.3 节、第 13 页提出猜想，并在附录 B 证明镜面对称特例。固定版本的 TrureTuring 声明以三个等先验单量子比特正定态否证其正定子域，由此否证登记的全称命题。",
+      "motivation": "最小错误判别中，知道哪些测量效应为零，可以缩小计算上界所用的系综。原作者问，等先验是否保证活动集的平方根测量上界至少与完整系综上界一样紧。",
+      "statement": "对任意整数 $d,N\\ge 1$ 以及 $\\mathbb C^d$ 上任意由 $N$ 个密度矩阵组成的等先验系综，存在一个最小错误判别的最优 POVM $E$，使其非零效应的指标集 $A(E)=\\{i\\in[N]\\mid E_i\\ne 0\\}$ 满足\n\n$$\n(|A(E)|-1)\\left(P_{A(E)}-\\frac1N\\right)\n\\le (N-1)\\left(P_{[N]}-\\frac1N\\right).\n$$",
+      "title": "Cha–Lee 等先验量子态的平方根测量上界比较猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024631-8183-ChaLeeEquiprobablePgmActiveSet",
+  "review_scope": {
+    "boundary_cases": "For N = 1 both cardinality factors vanish, and a full active set yields equality for any N. Feasible effects summing to identity guarantee at least one active label. Singular weighted sums use zero on the kernel.",
+    "correspondence": {
+      "conclusion": "Some optimal POVM has a nonzero-effect active set for which the left side of Eq. (18) is at most the corresponding expression for the full ensemble.",
+      "correspondence": "The right side uses Finset.univ and the left uses the same subset in the cardinality and score. The choice of optimal witness and the competitor quantifier are explicit. Real trace and matrix real power retain the numerical and spectral meanings of the paper.",
+      "definitions": "Sections 1 and 2 give feasibility, optimality and the Moore–Penrose convention. Section 4 gives the density-matrix ensemble and active labels, and Section 4.1 defines the restricted score with the original weights.",
+      "hypotheses": "The finite complex dimension and ensemble count are positive. States are positive semidefinite of trace one, all priors are reciprocal N, and the measurement is feasible and success-maximizing for that ensemble.",
+      "reviewer": "site-review-XeLiyJLkQq48sAKRyNpEoQpu1ngi6Ijg0dZpJqCp-_c",
+      "scope": "Section 4.1.3 says universally for equiprobable states following the general density-matrix setting of Section 4. The introductory qubit notation and the numerical qubit experiments explain the examples. The text is read as a positive finite-dimensional statement with some optimal witness. Pages 10 and 20 support the nonzero reading of the active labels.",
+      "source_statement": "Cha and Lee, arXiv:2507.05778v2, Section 4.1.3, page 13, Eq. (18) and the following sentence, “Consequently, we conjecture that it holds universally for equiprobable states.”"
+    },
+    "dependencies": "The target imports Mathlib for finite complex matrices, finite sums, positivity, trace, and real matrix power. The proof submission separately invokes the pinned TrureTuring refutation, using positive definiteness to satisfy semidefiniteness.",
+    "domains": "The positive integer dimension d is encoded by k + 1 and the positive count by 0 < N. Fin N is the same label set up to the shift by one. The trace and identity are complex matrix operations, while the objective, scores and comparison are real.",
+    "nonvacuity": "The identity normalized by dimension gives an admissible density matrix. A feasible POVM exists by placing identity at one label. The POVM set is compact and its continuous score attains a maximum.",
+    "preparer": "site-publication-04b424269efb9925011ae0839ca474ae6a90f631",
+    "reviewer": "site-review-XeLiyJLkQq48sAKRyNpEoQpu1ngi6Ijg0dZpJqCp-_c",
+    "source_sha256": "798d0a559941a9b213d82a107d947084cedecc4d216121b002dcc2d073b964e3",
+    "target_digest": "fc436f56f7b4fc6402c596474e346094ddf4481c85aeada738fb46a76a35dc87"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hyunho Cha",
+      "Jungwoo Lee"
+    ],
+    "locator": "arXiv:2507.05778v2, §4.1.3, pp. 12–13. Equation (18) and the following universal equiprobable-state conjecture are on printed and PDF p. 13. The active-set score is defined in §4.1, p. 9.",
+    "path": "README.md",
+    "prior_credit": "Cha and Lee derive the equal-prior comparison of Eqs. (12) and (11) and pose Eq. (18) as a conjecture. Appendix B proves the comparison for their equiprobable mirror-symmetric example, and §4.1.3 reduces the active-pair case for three equiprobable pure qubit states to Eq. (19). The pinned TrureTuring result supplies a counterexample with three positive-definite qubit density matrices and excludes the inequality for every optimal POVM of that ensemble.",
+    "revision": "04b424269efb9925011ae0839ca474ae6a90f631",
+    "sha256": "798d0a559941a9b213d82a107d947084cedecc4d216121b002dcc2d073b964e3"
+  },
+  "source_digest": "798d0a559941a9b213d82a107d947084cedecc4d216121b002dcc2d073b964e3",
+  "sources": {
+    "README.md": {
+      "sha256": "798d0a559941a9b213d82a107d947084cedecc4d216121b002dcc2d073b964e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Matrix MatrixOrder ComplexOrder\n\n/-- A finite POVM has positive semidefinite effects whose sum is the identity. -/\ndef EquiprobablePgmActiveSet.isPOVM {k N : ℕ}\n    (E : Fin N → Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ) : Prop :=\n  (∀ i, (E i).PosSemidef) ∧ ∑ i, E i = 1\n\n/-- The success probability for equal priors. -/\nnoncomputable def EquiprobablePgmActiveSet.success {d N : ℕ}\n    (ρ E : Fin N → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ∑ i, (trace ((1 / (N : ℂ)) • ρ i * E i)).re\n\n/-- The PGM score on A with the original priors. The real matrix power acts as zero\non the kernel of the positive semidefinite sum. -/\nnoncomputable def EquiprobablePgmActiveSet.pgmScore {d N : ℕ}\n    (ρ : Fin N → Matrix (Fin d) (Fin d) ℂ) (A : Finset (Fin N)) : ℝ :=\n  let S := ∑ j ∈ A, (1 / (N : ℂ)) • ρ j\n  let R := S ^ (-(1 / 2) : ℝ)\n  ∑ i ∈ A, (trace ((1 / (N : ℂ)) • ρ i * (R * ((1 / (N : ℂ)) • ρ i) * R))).re\n\n/-- Cha and Lee, arXiv:2507.05778v2, Eq. (18), with the active labels of an optimal POVM. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k N : ℕ) (ρ : Fin N → Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ), 0 < N →\n    (∀ i, (ρ i).PosSemidef) → (∀ i, trace (ρ i) = 1) →\n      ∃ E : Fin N → Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ,\n        EquiprobablePgmActiveSet.isPOVM E ∧\n        (∀ F, EquiprobablePgmActiveSet.isPOVM F →\n          EquiprobablePgmActiveSet.success ρ F ≤ EquiprobablePgmActiveSet.success ρ E) ∧\n        (((Finset.univ.filter fun i => E i ≠ 0).card : ℝ) - 1) *\n            (EquiprobablePgmActiveSet.pgmScore ρ (Finset.univ.filter fun i => E i ≠ 0) -\n              1 / N) ≤\n          ((N : ℝ) - 1) * (EquiprobablePgmActiveSet.pgmScore ρ Finset.univ - 1 / N)\n",
+    "state": "preparing",
+    "target_digest": "fc436f56f7b4fc6402c596474e346094ddf4481c85aeada738fb46a76a35dc87"
+  },
+  "target_id": "proposition"
+}
