@@ -2,8 +2,11 @@
 import Target
 import D5.S3.Quantum.Measurement.EquiprobablePgmActiveSetRefutation
 
+open scoped BigOperators Matrix MatrixOrder ComplexOrder
+
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro conjecture
-  apply D5.S3.Quantum.Measurement.EquiprobablePgmActiveSetRefutation.result
+  refine D5.S3.Quantum.Measurement.EquiprobablePgmActiveSetRefutation.result ?_
   intro k N ρ hN hρ htrace
-  exact conjecture k N ρ hN (fun i => (hρ i).posSemidef) htrace
+  have hρ_psd : ∀ i : Fin N, (ρ i).PosSemidef := fun i => (hρ i).posSemidef
+  exact conjecture k N ρ hN hρ_psd htrace
